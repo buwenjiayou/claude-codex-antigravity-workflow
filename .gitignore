@@ -1,0 +1,65 @@
+# LaTeX 编译临时文件
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.bcf
+*.run.xml
+
+# 编辑器与操作系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python / Conda 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+
+# 数据集、大型模型权重与压缩包（严禁入库，请通过软链指向云服务器数据盘）
+data/
+datasets/
+outputs/
+checkpoints/
+*.tar
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.zip
+*.tgz
+*.tar.gz
+
+# workspace 运行产物：拦截权重与大型张量，但保留 run.meta.json、resolved_config.yaml 与运行日志
+workspace/runs/**/*.tar
+workspace/runs/**/*.pt
+workspace/runs/**/*.pth
+workspace/runs/**/*.ckpt
+workspace/runs/**/*.safetensors
+workspace/runs/**/tensorboard/
+workspace/runs/**/events.out.tfevents.*
+workspace/runs/**/*.output
+workspace/runs/.gpu.lock
+workspace/.gpu.lock
+
+# 默认拦截大型 HDF5 文件；若有体积极小（如百 KB 级）的逐样本评测结果需供审查重算，可取消下方注释按路径精准放行：
+*.h5
+*.hdf5
+# !workspace/runs/**/eval_summary.h5
